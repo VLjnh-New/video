@@ -1,5 +1,5 @@
-/* VSUB_PRO_VFX_V4_VAULT */
-// Pro V4 Massive Warehouse: 18 Heroes/Villains/Roles + 14 3D Maps/Arenas + 8 3D Combat Poses + 16 Multi-Stage VFX + Impact Frames
+/* VSUB_PRO_VFX_V6_CINEMA */
+// Pro V6 Cinema Engine: Ufotable Bloom + Teal/Orange LUT + God Rays + Dutch-Angle Camera + 18 3D Chars + 14 3D Maps + 8 Combat Poses + 16 Sakuga Skills + Impact Frames
 (function () {
   'use strict';
   if (window.__VSUB_PRO_VFX_V3__) return;
@@ -1340,28 +1340,154 @@
     }
   }
 
+  // =========================================================================
+  // 6. PRO V6 CINEMA POST-PROCESSING (UFOTABLE BLOOM + GOD RAYS + LUT + VIGNETTE + EMBERS)
+  // =========================================================================
+  let _BLOOM_CVS = null;
+  let _BLOOM_CTX = null;
+  function getBloomBuffer(w, h) {
+    const bw = Math.max(2, Math.floor(w / 2)), bh = Math.max(2, Math.floor(h / 2));
+    if (!_BLOOM_CVS || _BLOOM_CVS.width !== bw || _BLOOM_CVS.height !== bh) {
+      if (typeof document !== 'undefined' && document.createElement) {
+        _BLOOM_CVS = document.createElement('canvas');
+        _BLOOM_CVS.width = bw; _BLOOM_CVS.height = bh;
+        _BLOOM_CTX = _BLOOM_CVS.getContext('2d');
+      } else if (typeof cvs === 'function') {
+        _BLOOM_CVS = cvs(bw, bh);
+        _BLOOM_CTX = _BLOOM_CVS.getContext('2d');
+      }
+    }
+    return _BLOOM_CVS ? { c: _BLOOM_CVS, g: _BLOOM_CTX, w: bw, h: bh } : null;
+  }
+
+  function drawCinemaPostPass(g, canvas, W, H, t, sceneId, hasActiveVfx, hasHeavyVfx) {
+    const sid = String(sceneId || '');
+    const isDarkCombat = /^(chien_truong|cung_hac_am|vu_tru|cyberpunk|tan_the|huyet_nguc|bi_canh|hem_toi|benh_vien_ma)$/.test(sid);
+    const isWarmEpic = /^(cong_truong|tien_canh|dau_truong|san_bong|phong_hop_vip)$/.test(sid);
+
+    // 1. Tia sáng xuyên mây (God Rays) & Hạt bụi năng lượng / Tàn lửa lơ lửng theo map
+    g.save();
+    g.globalCompositeOperation = 'screen';
+    if (isWarmEpic) {
+      const rayG = g.createLinearGradient(W * 0.15, 0, W * 0.85, H * 0.65);
+      rayG.addColorStop(0, 'rgba(255, 232, 165, 0.16)');
+      rayG.addColorStop(0.5, 'rgba(255, 210, 120, 0.06)');
+      rayG.addColorStop(1, 'rgba(255, 210, 120, 0)');
+      g.fillStyle = rayG;
+      g.beginPath();
+      g.moveTo(W * 0.05, 0); g.lineTo(W * 0.55, 0);
+      g.lineTo(W * 0.95, H * 0.62); g.lineTo(W * 0.35, H * 0.62);
+      g.closePath(); g.fill();
+    }
+    // Hạt tàn lửa / linh khí bay nổi tạo chiều sâu 3D điện ảnh
+    const pCount = hasActiveVfx ? 28 : 14;
+    for (let i = 0; i < pCount; i++) {
+      const spd = 0.08 + randSeed(i * 19) * 0.14;
+      const prog = (t * spd + randSeed(i * 41)) % 1;
+      const px = (randSeed(i * 13) * W + Math.sin(t * 1.6 + i) * 38 + W) % W;
+      const py = H * (1.02 - prog * 1.04);
+      const rad = 2.2 + randSeed(i * 7) * (hasActiveVfx ? 4.8 : 2.8);
+      g.fillStyle = sid === 'huyet_nguc' || sid === 'tan_the' || sid === 'chien_truong'
+        ? (i % 2 ? 'rgba(251,146,60,0.65)' : 'rgba(248,113,113,0.55)')
+        : sid === 'cyberpunk' || sid === 'vu_tru'
+          ? (i % 2 ? 'rgba(56,189,248,0.60)' : 'rgba(192,132,252,0.55)')
+          : 'rgba(254,240,138,0.45)';
+      g.beginPath(); g.arc(px, py, rad, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+
+    // 2. Ufotable Offscreen Bloom Pass (tạo quầng phát sáng thật cho mọi Skill VFX và vùng sáng!)
+    if (hasActiveVfx) {
+      const buf = getBloomBuffer(W, H);
+      if (buf && buf.g) {
+        try {
+          buf.g.clearRect(0, 0, buf.w, buf.h);
+          buf.g.drawImage(canvas, 0, 0, buf.w, buf.h);
+          g.save();
+          g.globalCompositeOperation = 'screen';
+          g.globalAlpha = hasHeavyVfx ? 0.36 : 0.24;
+          if ('filter' in g) g.filter = hasHeavyVfx ? 'blur(12px) brightness(145%)' : 'blur(8px) brightness(125%)';
+          g.drawImage(buf.c, 0, 0, W, H);
+          g.restore();
+        } catch (_) {}
+      }
+      // Radial Manga Speedlines cực gọn dọc rìa khung hình khi tung chiêu nặng
+      if (hasHeavyVfx) {
+        g.save();
+        g.globalCompositeOperation = 'screen';
+        const tick = Math.floor(t * 16);
+        for (let i = 0; i < 36; i++) {
+          const a = (i / 36) * Math.PI * 2 + randSeed(tick + i) * 0.12;
+          const r0 = 360 + randSeed(tick * 5 + i) * 180;
+          g.strokeStyle = 'rgba(255,255,255,0.28)';
+          g.lineWidth = 2 + randSeed(i * 11) * 4;
+          g.beginPath();
+          g.moveTo(W * 0.5 + Math.cos(a) * r0, H * 0.45 + Math.sin(a) * r0);
+          g.lineTo(W * 0.5 + Math.cos(a) * 1300, H * 0.45 + Math.sin(a) * 1300);
+          g.stroke();
+        }
+        g.restore();
+      }
+    }
+
+    // 3. Cinema Color Grading (Teal Shadows + Warm Highlights) & Lens Vignette
+    g.save();
+    g.globalCompositeOperation = 'multiply';
+    g.fillStyle = isDarkCombat ? 'rgba(18, 36, 58, 0.14)' : 'rgba(25, 35, 55, 0.06)';
+    g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'screen';
+    g.fillStyle = isDarkCombat ? 'rgba(245, 130, 75, 0.045)' : 'rgba(255, 220, 150, 0.04)';
+    g.fillRect(0, 0, W, H);
+    g.restore();
+
+    g.save();
+    const vg = g.createRadialGradient(W * 0.5, H * 0.46, W * 0.34, W * 0.5, H * 0.48, Math.max(W, H) * 0.72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, isDarkCombat ? 'rgba(4,6,14,0.52)' : 'rgba(8,10,18,0.26)');
+    g.fillStyle = vg;
+    g.fillRect(0, 0, W, H);
+    g.restore();
+  }
+
   if (typeof _origVeKB === 'function') {
     window.veKB = function (t) {
       const canvas = _origVeKB(t);
       try {
-        // QUAN TRỌNG: Đọc trực tiếp _VSUB_ACTIVE_VFX (không phụ thuộc window.TL_ bị undefined!)
+        if (!canvas) return canvas;
+        const g = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        // Xác định map hiện tại để chỉnh màu điện ảnh khớp bối cảnh
+        let sceneId = '';
+        try {
+          if (typeof TL_ !== 'undefined' && TL_ && Array.isArray(TL_.canh)) {
+            const curC = TL_.canh.find(c => t >= c.t0 - 0.05 && t <= c.t1 + 0.05);
+            if (curC) sceneId = curC.id || '';
+          }
+        } catch (_) {}
+
+        // Đọc trực tiếp _VSUB_ACTIVE_VFX (không phụ thuộc window.TL_!)
         const list = _VSUB_ACTIVE_VFX || [];
         const active = list.filter(e => t >= e.t0 && t <= e.t1);
-        if (active.length && canvas) {
-          const g = canvas.getContext('2d');
-          const W = canvas.width, H = canvas.height;
-          const heavy = active.some(e => /^(sam_set|vu_no|kiem_khi|nang_luong|doi_chuong|lien_hoan_tram)$/.test(e.key));
-          if (heavy) {
-            // Camera zoom-punch + rung va chạm mạnh
-            const dx = Math.sin(t * 72) * 9, dy = Math.cos(t * 63) * 8;
-            g.save();
-            g.translate(W * 0.5 + dx, H * 0.5 + dy);
-            g.scale(1.03, 1.03);
-            g.drawImage(canvas, -W * 0.5, -H * 0.5);
-            g.restore();
-          }
+        const heavy = active.some(e => /^(sam_set|vu_no|kiem_khi|nang_luong|doi_chuong|lien_hoan_tram|lanh_dia|lua_rong)$/.test(e.key));
+
+        if (active.length) {
+          // Dynamic Cinema Camera: Dutch Angle nghiêng điện ảnh + Zoom-Punch + Spring Shake!
+          const tilt = heavy ? Math.sin(t * 7.5) * 0.032 : Math.sin(t * 3.2) * 0.014;
+          const zoom = heavy ? 1.045 : 1.02;
+          const dx = heavy ? Math.sin(t * 72) * 10 : Math.sin(t * 28) * 3;
+          const dy = heavy ? Math.cos(t * 63) * 9 : Math.cos(t * 24) * 2;
+          g.save();
+          g.translate(W * 0.5 + dx, H * 0.5 + dy);
+          g.rotate(tilt);
+          g.scale(zoom, zoom);
+          g.drawImage(canvas, -W * 0.5, -H * 0.5);
+          g.restore();
+
           for (const ev of active) drawVfxLayer(g, W, H, t, ev);
         }
+
+        // Hậu kỳ điện ảnh Pro V6 (Bloom + God Rays + Embers + Color Grading + Vignette)
+        drawCinemaPostPass(g, canvas, W, H, t, sceneId, active.length > 0, heavy);
       } catch (_) {}
       return canvas;
     };
