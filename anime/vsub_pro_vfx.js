@@ -159,10 +159,24 @@
   }
 
   // =========================================================================
-  // 2. ĐĂNG KÝ 8 NHÂN VẬT ĐIỆN ẢNH / SIÊU ANH HÙNG / PHẢN DIỆN / TU TIÊN
+  // 2. ĐĂNG KÝ 18 NHÂN VẬT 3D KHO MỞ RỘNG (tự định nghĩa V() độc lập, KHÔNG phụ thuộc block-scope trong vai.js!)
   // =========================================================================
   try {
-    if (typeof V === 'function' && typeof m === 'function' && typeof VAI === 'object') {
+    if (typeof VAI === 'object') {
+      const _defDa = ['#fac299', '#b87075'];
+      const _defDen = ['#281d24', '#110d18'];
+      const V = (id, ten, goi, o) => {
+        VAI[id] = {
+          ...(VAI[id] || {}),
+          id, ten, goi,
+          da: _defDa,
+          toc_: _defDen,
+          co: ['#d8dcdc', '#8a929e'],
+          giay: ['#4a4458', '#221e2b'],
+          quan: ['#3a3f5a', '#1b1e30'],
+          ...o
+        };
+      };
       V('doom', 'Doctor Doom', [
         'doctor doom', 'doom', 'phan dien', 'phản diện', 'ac nhan', 'ác nhân',
         'ma vuong', 'ma vương', 'chua te', 'chúa tể', 'bong toi', 'bóng tối',
@@ -431,12 +445,12 @@
     console.warn('[vsub_pro_vfx] VAI register warn:', e);
   }
 
-  // Texture áo giáp/áo choàng 2048x1024 sắc nét
-  if (typeof window.aoCua === 'function' && typeof cvs === 'function') {
-    const _origAoCua = window.aoCua;
+  // Texture áo giáp/áo choàng 2048x1024 sắc nét (truy cập trực tiếp lexical VAI, KHÔNG dùng window.VAI!)
+  if (typeof aoCua === 'function' && typeof cvs === 'function') {
+    const _origAoCua = aoCua;
     const _PRO_AO = {};
     window.aoCua = function (id) {
-      const v = (window.VAI && window.VAI[id]) || {};
+      const v = (typeof VAI !== 'undefined' && VAI[id]) || {};
       const k = v.aoK || '';
       if (!/^(giap_doom|giap_hero|giap_sam|ao_tien|sat_thu|phap_su|giap_nu|cyborg|tan_the|zombie_boss|ma_ton|tien_nu|vest_vip|nu_vip|hoc_sinh_nam|hoc_sinh_nu|cong_an|dao_si)$/.test(k)) {
         return _origAoCua(id);
@@ -894,13 +908,37 @@
   const _origDocKB = window.docKB;
   const _origDungKB = window.dungKB;
   const _origVeKB = window.veKB;
+  let _VSUB_ACTIVE_VFX = [];
+
+  function normalizeScriptForEngine(rawText) {
+    return String(rawText || '').split(/\r?\n/).map(line => {
+      let s = line.trim();
+      // Chuẩn hóa kiểu AI hay viết sai: `CẢNH 1 - cổng trường: mô tả...` -> 2 dòng hợp lệ `CẢNH: cổng trường` + `KỂ: mô tả...`
+      const mBadScene = s.match(/^CẢNH\s*\d*\s*[—–\-]\s*([^:|]+?)\s*:\s*(.+)$/i);
+      if (mBadScene) {
+        return 'CẢNH: ' + mBadScene[1].trim() + '\nKỂ: ' + mBadScene[2].trim();
+      }
+      // Gỡ dấu ngoặc kép trong tên nhân vật (`Tú "Sẹo" (giận): ...` -> `Tú Sẹo (giận): ...`)
+      if (/^VAI\s*:/i.test(s)) {
+        return s.replace(/["“”]/g, '');
+      }
+      const mSp = s.match(/^([^:()]{1,36}?)(\s*(?:\([^)]*\))?\s*:\s*)(.*)$/);
+      if (mSp && /["“”]/.test(mSp[1])) {
+        return mSp[1].replace(/["“”]/g, '') + mSp[2] + mSp[3];
+      }
+      return line;
+    }).join('\n');
+  }
 
   if (typeof _origDocKB === 'function') {
     window.docKB = function (scriptText, opts) {
-      const kb = _origDocKB(scriptText, opts);
+      const normScript = normalizeScriptForEngine(scriptText);
+      const kb = _origDocKB(normScript, opts);
       try {
-        const lowAll = String(scriptText || '').toLowerCase();
-        const isEpic = /(avengers|doom|marvel|thần sấm|siêu anh hùng|tu tiên|kiếm sĩ|ma vương|chiến trường|đa vũ trụ|pháp sư|sát thủ|cyberpunk|skill:|đối chưởng|lãnh địa|liên hoàn trảm)/.test(lowAll);
+        const lowAll = normScript.toLowerCase();
+        // Chỉ ép cảnh sử thi cho truyện Siêu Anh Hùng / Tu Tiên / Tận Thế / Đa Vũ Trụ (KHÔNG phá cảnh Học Đường / Tổng Tài!)
+        const isSchoolOrModern = /(cổng trường|sân trường|học sinh|lớp trưởng|giám thị|tổng tài|chủ tịch|quán nước|hẻm sau trường)/.test(lowAll);
+        const isEpic = !isSchoolOrModern && /(avengers|doom|marvel|thần sấm|siêu anh hùng|tu tiên|kiếm sĩ|ma vương|chiến trường|đa vũ trụ|pháp sư|tận thế|zombie|cyberpunk)/.test(lowAll);
         if (isEpic && Array.isArray(kb.canh)) {
           const epicScenes = ['chien_truong', 'vu_tru', 'cung_hac_am', 'dau_truong'];
           kb.canh.forEach((c, idx) => {
@@ -909,19 +947,6 @@
               c.b = 'dem';
             }
           });
-          if (kb.vai) {
-            for (const [ten, ma] of Object.entries(kb.vai)) {
-              const tLow = ten.toLowerCase();
-              if (/doom|phản diện|ác|trùm|ma vương|thanos|loki|sukuna/.test(tLow)) kb.vai[ten] = 'doom';
-              else if (/iron|siêu anh hùng|avenger|hero|tony|steve|captain/.test(tLow)) kb.vai[ten] = 'ironman';
-              else if (/thor|thần sấm|chiến binh/.test(tLow)) kb.vai[ten] = 'than_sam';
-              else if (/strange|pháp sư/.test(tLow)) kb.vai[ten] = 'phap_su';
-              else if (/kiếm|tu tiên|đại hiệp|gojo|jinwoo/.test(tLow)) kb.vai[ten] = 'tu_tien';
-              else if (/sát thủ|ninja|batman/.test(tLow)) kb.vai[ten] = 'sat_thu';
-              else if (ma === 'nam' || ma === 'ban_nam') kb.vai[ten] = 'ironman';
-              else if (ma === 'ong_gia' || ma === 'ong_noi' || ma === 'bo') kb.vai[ten] = 'doom';
-            }
-          }
         }
       } catch (_) {}
       return kb;
@@ -930,14 +955,17 @@
 
   if (typeof _origDungKB === 'function') {
     window.dungKB = function (kb, dai) {
-      const tl = _origDungKB(kb, dai);
+      const tl = _origDungKB(kb, dai) || (typeof TL_ !== 'undefined' ? TL_ : null);
       const vfxList = [];
-      if (Array.isArray(tl.phude)) {
+      if (tl && Array.isArray(tl.phude)) {
+        const keptPhude = [];
         for (const p of tl.phude) {
           if (!p || typeof p.s !== 'string') continue;
-          const sk = autoDetectSkillFromLine(p.s);
+          // QUAN TRỌNG: PHAN() của may.js chèn '|' vào giữa `[SKILL: tốc|độ]` -> phải đổi '|' thành khoảng trắng trước khi bắt tag!
+          const flat = p.s.replace(/\|/g, ' ');
+          const sk = autoDetectSkillFromLine(flat);
           if (sk) {
-            const ev = { t0: p.t0, t1: Math.max(p.t1, p.t0 + 2.6), key: sk.key, label: sk.label, explicit: sk.explicit };
+            const ev = { t0: p.t0, t1: Math.max(p.t1, p.t0 + 2.4), key: sk.key, label: sk.label, explicit: sk.explicit };
             vfxList.push(ev);
             // Tự động gắn động tác 3D chiến đấu cho nhân vật trong cảnh tại mốc p.t0!
             try {
@@ -954,17 +982,28 @@
               }
             } catch (_) {}
           }
-          // Lọc sạch hoàn toàn thẻ [vui]/[giận]/[SKILL: ...]/[HÀNH ĐỘNG] khỏi phụ đề!
-          p.s = p.s.split('|').map(cleanSubtitleText).filter(Boolean).join('|');
+          // Gỡ sạch thẻ kể cả khi bị PHAN() cắt dòng bằng '|' ở giữa (vd `[SKILL: tốc|độ]`)!
+          const strippedWhole = p.s.replace(/\[[^\]]*\]/g, m => {
+            const joined = m.replace(/\|/g, ' ');
+            return TAG_CLEAN_RE.test(joined) ? (TAG_CLEAN_RE.lastIndex = 0, '') : m;
+          });
+          TAG_CLEAN_RE.lastIndex = 0;
+          const cleaned = strippedWhole.split('|').map(cleanSubtitleText).filter(Boolean).join('|');
+          if (cleaned) {
+            p.s = cleaned;
+            keptPhude.push(p);
+          }
         }
+        tl.phude = keptPhude;
       }
-      if (Array.isArray(tl.shots)) {
+      if (tl && Array.isArray(tl.shots)) {
         for (const sh of tl.shots) {
-          if (sh && typeof sh.chu === 'string') sh.chu = cleanSubtitleText(sh.chu);
-          if (sh && Array.isArray(sh.s)) sh.s = sh.s.map(cleanSubtitleText);
+          if (sh && typeof sh.chu === 'string') sh.chu = cleanSubtitleText(sh.chu.replace(/\|/g, ' '));
+          if (sh && Array.isArray(sh.s)) sh.s = sh.s.map(x => cleanSubtitleText(String(x || '').replace(/\|/g, ' '))).filter(Boolean);
         }
       }
-      tl.__vsubVfx = vfxList;
+      _VSUB_ACTIVE_VFX = vfxList;
+      if (tl) tl.__vsubVfx = vfxList;
       return tl;
     };
   }
@@ -1305,8 +1344,8 @@
     window.veKB = function (t) {
       const canvas = _origVeKB(t);
       try {
-        const tl = window.TL_;
-        const list = (tl && tl.__vsubVfx) || [];
+        // QUAN TRỌNG: Đọc trực tiếp _VSUB_ACTIVE_VFX (không phụ thuộc window.TL_ bị undefined!)
+        const list = _VSUB_ACTIVE_VFX || [];
         const active = list.filter(e => t >= e.t0 && t <= e.t1);
         if (active.length && canvas) {
           const g = canvas.getContext('2d');
