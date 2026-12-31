@@ -1,5 +1,5 @@
-/* VSUB_PRO_VFX_V3_SAKUGA */
-// Pro V3 Sakuga Combat Engine: 8 Heroes/Villains + 8 3D Combat Poses + 6 3D Arenas + 16 Multi-Stage VFX + Impact Frames
+/* VSUB_PRO_VFX_V4_VAULT */
+// Pro V4 Massive Warehouse: 18 Heroes/Villains/Roles + 14 3D Maps/Arenas + 8 3D Combat Poses + 16 Multi-Stage VFX + Impact Frames
 (function () {
   'use strict';
   if (window.__VSUB_PRO_VFX_V3__) return;
@@ -284,6 +284,148 @@
         giong: 'Minh Đức',
         sc: 1.06
       });
+
+      // === +10 NHÂN VẬT KHO 3D MỞ RỘNG (Tận Thế, Tu Tiên Ma Tôn, Học Đường, Tổng Tài, Công An, Linh Dị) ===
+      V('linh_tan_the', 'Chiến Binh Tận Thế', [
+        'tan the', 'tận thế', 'sinh ton', 'sinh tồn', 'linh tan the', 'thợ săn zombie', 'tho san', 'chien binh tan the', 'survivor', 'biet doi'
+      ], {
+        toc: 0, taydai: 1,
+        toc_: ['#262320', '#110f0d'],
+        ao: ['#4a4235', '#242018'],
+        aoK: 'tan_the',
+        vay: 0.24,
+        quan: ['#2e2a24', '#161411'],
+        giay: ['#211c17', '#0e0b09'],
+        giong: 'Hải Đăng',
+        sc: 1.07
+      });
+
+      V('zombie_boss', 'Chúa Tể Xác Sống', [
+        'zombie', 'xac song', 'xác sống', 'tang thi', 'tang thi vuong', 'tang thi chua', 'quai vat', 'quái vật', 'bien di', 'biến dị', 'quai di'
+      ], {
+        toc: 4, taydai: 1,
+        toc_: ['#1b291e', '#0a120c'],
+        da: ['#7da37e', '#3a543c'],
+        ao: ['#2c222e', '#140f16'],
+        aoK: 'zombie_boss',
+        quan: ['#1f1c24', '#0e0c12'],
+        giay: ['#1b181f', '#0a080d'],
+        giong: 'Thanh Bình',
+        sc: 1.12,
+        mat: { mep: '#3b1525' }
+      });
+
+      V('ma_ton', 'Ma Tôn Huyết Ảnh', [
+        'ma ton', 'ma tôn', 'huyet ma', 'huyết ma', 'ma dao', 'ma đạo', 'yeu vuong', 'yêu vương', 'huyet de', 'huyết đế', 'ta tu'
+      ], {
+        toc: 2, taydai: 1,
+        toc_: ['#e2e8f0', '#64748b'],
+        ao: ['#2b0d14', '#120508'],
+        aoK: 'ma_ton',
+        vay: 0.46,
+        quan: ['#1c090e', '#0a0305'],
+        giay: ['#291015', '#100507'],
+        giong: 'Phạm Tuyên',
+        sc: 1.09
+      });
+
+      V('tien_nu', 'Tiên Nữ Thánh Tông', [
+        'tien nu', 'tiên nữ', 'thanh nu', 'thánh nữ', 'nu tu tien', 'nữ tu tiên', 'su ty', 'sư tỷ', 'su muoi', 'sư muội', 'ngoc nu'
+      ], {
+        toc: 2, nu: 1, taydai: 1,
+        toc_: ['#1a2038', '#0a0d1a'],
+        ao: ['#e0f7f4', '#7cc7be'],
+        aoK: 'tien_nu',
+        vay: 0.50,
+        quan: ['#bae6fd', '#60a5fa'],
+        giay: ['#f1f5f9', '#94a3b8'],
+        giong: 'Ngọc Huyền',
+        sc: 0.96,
+        mat: { nu: 1 }
+      });
+
+      V('tong_tai', 'Tổng Tài Hào Môn', [
+        'tong tai', 'tổng tài', 'chu tich', 'chủ tịch', 'giam doc', 'giám đốc', 'hao mon', 'hào môn', 'dai gia', 'đại gia', 'ceo', 'doanh nhan'
+      ], {
+        toc: 0, taydai: 1,
+        toc_: ['#18181b', '#09090b'],
+        ao: ['#14161f', '#07080c'],
+        aoK: 'vest_vip',
+        quan: ['#11131a', '#050608'],
+        giay: ['#1f1c18', '#0c0a08'],
+        giong: 'Minh Đức',
+        sc: 1.07
+      });
+
+      V('nu_tong_tai', 'Nữ Tổng Tài / Tiểu Thư', [
+        'nu tong tai', 'nữ tổng tài', 'tieu thu', 'tiểu thư', 'thien kim', 'thiên kim', 'nu giam doc', 'phu nhan', 'phú nhân'
+      ], {
+        toc: 2, nu: 1, taydai: 1,
+        toc_: ['#3b1f18', '#1a0c08'],
+        ao: ['#f8fafc', '#cbd5e1'],
+        aoK: 'nu_vip',
+        vay: 0.30,
+        quan: ['#1e293b', '#0f172a'],
+        giay: ['#991b1b', '#450a0a'],
+        giong: 'Quỳnh Anh',
+        sc: 0.96,
+        mat: { nu: 1 }
+      });
+
+      V('nam_hoc_sinh', 'Nam Học Sinh Học Đường', [
+        'hoc sinh nam', 'học sinh nam', 'nam sinh', 'hoc sinh moi', 'học sinh mới', 'hoc sinh chuyen truong', 'cao thu hoc duong', 'hoc duong'
+      ], {
+        toc: 0, taydai: 1,
+        toc_: ['#1c1917', '#0c0a09'],
+        ao: ['#f8fafc', '#cbd5e1'],
+        aoK: 'hoc_sinh_nam',
+        quan: ['#1e293b', '#0f172a'],
+        giay: ['#f1f5f9', '#64748b'],
+        giong: 'Quốc Tuấn',
+        sc: 1.02
+      });
+
+      V('nu_hoc_sinh', 'Nữ Lớp Trưởng Học Đường', [
+        'lop truong', 'lớp trưởng', 'nu sinh', 'nữ sinh', 'hoc sinh nu', 'học sinh nữ', 'ban nu hoc duong'
+      ], {
+        toc: 2, nu: 1, taydai: 1,
+        toc_: ['#271c19', '#100a08'],
+        ao: ['#f8fafc', '#cbd5e1'],
+        aoK: 'hoc_sinh_nu',
+        vay: 0.30,
+        quan: ['#1e3a5f', '#0f1d33'],
+        giay: ['#292524', '#100e0d'],
+        giong: 'Trúc Ly',
+        sc: 0.95,
+        mat: { nu: 1 }
+      });
+
+      V('cong_an', 'Công An / Đặc Nhiệm', [
+        'cong an', 'công an', 'canh sat', 'cảnh sát', 'dac nhiem', 'đặc nhiệm', 'quan doi', 'quân đội', 'thanh tra', 'doi truong'
+      ], {
+        toc: 0, taydai: 1,
+        toc_: ['#18181b', '#09090b'],
+        ao: ['#2d4a36', '#16261b'],
+        aoK: 'cong_an',
+        quan: ['#243b2b', '#101d14'],
+        giay: ['#18181b', '#09090b'],
+        giong: 'Xuân Vĩnh',
+        sc: 1.07
+      });
+
+      V('dao_si', 'Đạo Sĩ Trừ Tà Linh Dị', [
+        'dao si', 'đạo sĩ', 'thay phap', 'thầy pháp', 'tru ta', 'trừ tà', 'linh di', 'linh dị', 'phong thuy', 'am duong su', 'âm dương sư'
+      ], {
+        toc: 2, taydai: 1,
+        toc_: ['#1f2937', '#0a0f18'],
+        ao: ['#d97706', '#78350f'],
+        aoK: 'dao_si',
+        vay: 0.44,
+        quan: ['#1f2937', '#0f172a'],
+        giay: ['#292524', '#12100e'],
+        giong: 'Thiền Tâm Đức',
+        sc: 1.05
+      });
     }
   } catch (e) {
     console.warn('[vsub_pro_vfx] VAI register warn:', e);
@@ -296,7 +438,7 @@
     window.aoCua = function (id) {
       const v = (window.VAI && window.VAI[id]) || {};
       const k = v.aoK || '';
-      if (!/^(giap_doom|giap_hero|giap_sam|ao_tien|sat_thu|phap_su|giap_nu|cyborg)$/.test(k)) {
+      if (!/^(giap_doom|giap_hero|giap_sam|ao_tien|sat_thu|phap_su|giap_nu|cyborg|tan_the|zombie_boss|ma_ton|tien_nu|vest_vip|nu_vip|hoc_sinh_nam|hoc_sinh_nu|cong_an|dao_si)$/.test(k)) {
         return _origAoCua(id);
       }
       if (_PRO_AO[k]) return _PRO_AO[k];
@@ -371,6 +513,72 @@
           g.beginPath(); g.moveTo(260, y); g.lineTo(764, y); g.stroke();
         }
         g.fillStyle = '#22d3ee'; g.beginPath(); g.arc(512, 380, 48, 0, 7); g.fill();
+      } else if (k === 'tan_the') {
+        g.fillStyle = '#3f382e'; g.fillRect(0, 0, 2048, 1024);
+        g.fillStyle = '#5c4b37'; g.fillRect(240, 180, 544, 480);
+        g.strokeStyle = '#92400e'; g.lineWidth = 28;
+        g.beginPath(); g.moveTo(240, 160); g.lineTo(780, 720); g.stroke();
+        g.fillStyle = '#f59e0b'; g.fillRect(460, 420, 104, 52);
+        g.fillStyle = '#1f2937'; g.fillRect(150, 680, 724, 96);
+      } else if (k === 'zombie_boss') {
+        g.fillStyle = '#241b29'; g.fillRect(0, 0, 2048, 1024);
+        g.strokeStyle = '#a855f7'; g.lineWidth = 16;
+        for (let i = 0; i < 6; i++) {
+          g.beginPath(); g.moveTo(280 + i * 90, 160); g.lineTo(310 + i * 82, 720); g.stroke();
+        }
+        const zg = g.createRadialGradient(512, 410, 10, 512, 410, 120);
+        zg.addColorStop(0, '#c084fc'); zg.addColorStop(0.5, '#7e22ce'); zg.addColorStop(1, 'rgba(126,34,206,0)');
+        g.fillStyle = zg; g.beginPath(); g.arc(512, 410, 120, 0, 7); g.fill();
+      } else if (k === 'ma_ton') {
+        g.fillStyle = '#1f080e'; g.fillRect(0, 0, 2048, 1024);
+        g.strokeStyle = '#dc2626'; g.lineWidth = 36;
+        g.beginPath(); g.moveTo(280, 90); g.lineTo(720, 680); g.moveTo(744, 90); g.lineTo(304, 680); g.stroke();
+        g.fillStyle = '#991b1b'; g.fillRect(150, 690, 724, 96);
+        g.fillStyle = '#fbbf24'; g.beginPath(); g.arc(512, 738, 40, 0, 7); g.fill();
+      } else if (k === 'tien_nu') {
+        g.fillStyle = '#ecfeff'; g.fillRect(0, 0, 2048, 1024);
+        g.strokeStyle = '#14b8a6'; g.lineWidth = 34;
+        g.beginPath(); g.moveTo(300, 90); g.lineTo(660, 580); g.moveTo(724, 90); g.lineTo(440, 440); g.stroke();
+        g.fillStyle = '#2dd4bf'; g.fillRect(160, 685, 704, 84);
+        g.fillStyle = '#fef08a'; g.beginPath(); g.arc(512, 727, 36, 0, 7); g.fill();
+      } else if (k === 'vest_vip') {
+        g.fillStyle = '#12151f'; g.fillRect(0, 0, 2048, 1024);
+        g.fillStyle = '#f8fafc';
+        g.beginPath(); g.moveTo(410, 80); g.lineTo(614, 80); g.lineTo(512, 460); g.closePath(); g.fill();
+        g.fillStyle = '#991b1b';
+        g.beginPath(); g.moveTo(494, 110); g.lineTo(530, 110); g.lineTo(540, 420); g.lineTo(512, 470); g.lineTo(484, 420); g.closePath(); g.fill();
+        g.fillStyle = '#eab308'; g.fillRect(580, 270, 68, 16);
+      } else if (k === 'nu_vip') {
+        g.fillStyle = '#f8fafc'; g.fillRect(0, 0, 2048, 1024);
+        g.strokeStyle = '#d4a644'; g.lineWidth = 22;
+        g.beginPath(); g.moveTo(380, 90); g.lineTo(512, 480); g.lineTo(644, 90); g.stroke();
+        g.fillStyle = '#1e293b'; g.fillRect(180, 695, 664, 68);
+        g.fillStyle = '#eab308'; g.fillRect(464, 690, 96, 78);
+      } else if (k === 'hoc_sinh_nam') {
+        g.fillStyle = '#f8fafc'; g.fillRect(0, 0, 2048, 1024);
+        g.fillStyle = '#1d4ed8';
+        g.beginPath(); g.moveTo(490, 110); g.lineTo(534, 110); g.lineTo(544, 440); g.lineTo(512, 490); g.lineTo(480, 440); g.closePath(); g.fill();
+        g.fillStyle = '#1e293b'; g.fillRect(220, 130, 150, 560); g.fillRect(654, 130, 150, 560);
+        g.fillStyle = '#e2e8f0'; g.fillRect(590, 260, 54, 18);
+      } else if (k === 'hoc_sinh_nu') {
+        g.fillStyle = '#f8fafc'; g.fillRect(0, 0, 2048, 1024);
+        g.fillStyle = '#1e3a8a'; g.fillRect(240, 80, 544, 175);
+        g.fillStyle = '#e11d48';
+        g.beginPath(); g.moveTo(450, 220); g.lineTo(574, 220); g.lineTo(512, 340); g.closePath(); g.fill();
+        g.fillStyle = '#1e3a8a'; g.fillRect(180, 690, 664, 80);
+      } else if (k === 'cong_an') {
+        g.fillStyle = '#2d4a36'; g.fillRect(0, 0, 2048, 1024);
+        g.fillStyle = '#b91c1c'; g.fillRect(260, 100, 140, 46); g.fillRect(624, 100, 140, 46);
+        g.fillStyle = '#facc15'; g.beginPath(); g.arc(600, 270, 32, 0, 7); g.fill();
+        g.fillStyle = '#142419'; g.fillRect(150, 690, 724, 92);
+        g.fillStyle = '#facc15'; g.fillRect(462, 686, 100, 100);
+      } else if (k === 'dao_si') {
+        g.fillStyle = '#d97706'; g.fillRect(0, 0, 2048, 1024);
+        g.strokeStyle = '#111827'; g.lineWidth = 44;
+        g.beginPath(); g.moveTo(290, 80); g.lineTo(680, 610); g.moveTo(734, 80); g.lineTo(440, 460); g.stroke();
+        g.strokeStyle = '#fef08a'; g.lineWidth = 12;
+        g.beginPath(); g.arc(512, 410, 96, 0, 7); g.stroke();
+        g.fillStyle = '#111827'; g.fillRect(150, 690, 724, 96);
       }
       g.restore();
       return _PRO_AO[k] = c;
@@ -485,6 +693,150 @@
         }
       };
       NOI_.tien_canh = ['tien canh', 'tiên cảnh', 'nui tien', 'núi tiên', 'dinh nui', 'đỉnh núi', 'tong mon', 'tông môn', 'kiem vuc', 'kiếm vực', 'may mu', 'mây mù'];
+
+      // === +8 BỐI CẢNH / MAP 3D MỞ RỘNG (Tận Thế, Học Đường, Hẻm Tối, Sân Bóng, Huyết Ngục, Bí Cảnh, Penthouse VIP, Bệnh Viện Ma) ===
+      KHO.tan_the = {
+        ten: 'Thành Phố Tận Thế', kenh: 'hanhdong', buoi: ['chieu', 'dem'], ngoaiTroi: 1, toi: 1,
+        den: [0.5, 3.6, 1.2], sang: 1.9, troi: 1, loc: 'chieu', nui: 1,
+        cam: { y: 1.40, z: -1.1 }, hat: ['bui'],
+        quang: [[0.0, 2.4, 6.2, 3.0, '234,88,12', 0.55], [-2.2, 1.4, 4.5, 1.8, '239,68,68', 0.42]],
+        dung(L) {
+          L.hop(-8, -0.2, -2, 8, 0, 14, '#241e1c');
+          L.hop(-1.8, 0.01, -1, 1.8, 0.03, 12, '#332c29');
+          // Tòa nhà sập nghiêng 2 bên đường + xe cháy bốc lửa
+          for (const [x, z, h, w] of [[-3.1, 4.8, 4.6, 0.95], [3.2, 5.4, 3.9, 0.9], [-2.6, 8.2, 5.2, 1.1], [2.7, 8.8, 4.4, 1.0]]) {
+            L.hop(x - w, 0, z - w, x + w, h, z + w, '#38302e');
+            L.hop(x - w * 0.7, 0.8, z - w - 0.04, x + w * 0.7, h - 0.6, z - w, '#1a1514');
+          }
+          // Xe hỏng bốc cháy
+          L.hop(-1.4, 0, 4.8, -0.2, 0.68, 6.4, '#4b3b36');
+          L.hop(-1.2, 0.65, 5.0, -0.4, 0.85, 5.8, '#f97316', 6);
+        }
+      };
+      NOI_.tan_the = ['thanh pho tan the', 'thành phố tận thế', 'tan the', 'tận thế', 'zombie', 'xac song', 'xác sống', 'pho hoang', 'phố hoang', 'do thi sup do'];
+
+      KHO.cong_truong = {
+        ten: 'Cổng Trường / Sân Trường', kenh: 'hanhdong', buoi: ['sang', 'chieu'], ngoaiTroi: 1,
+        den: [0.6, 4.2, 1.4], sang: 2.35, troi: 1, loc: 'sang', nui: 0,
+        cam: { y: 1.38 }, hat: [],
+        quang: [[0.0, 2.8, 5.2, 2.2, '253,224,71', 0.30]],
+        dung(L) {
+          L.hop(-8, -0.1, -2, 8, 0, 14, '#8b929e');
+          // Hai trụ cổng trường vàng + vòm cổng + dãy nhà lớp học phía sau
+          for (const x of [-2.0, 2.0]) {
+            L.hop(x - 0.34, 0, 4.2, x + 0.34, 2.9, 4.88, '#e8c468');
+            L.hop(x - 0.42, 2.85, 4.12, x + 0.42, 3.05, 4.96, '#991b1b');
+          }
+          L.hop(-2.4, 2.95, 4.25, 2.4, 3.45, 4.8, '#1e3a8a');
+          L.hop(-5.5, 0, 4.4, -2.3, 1.8, 4.65, '#d6b25e');
+          L.hop(2.3, 0, 4.4, 5.5, 1.8, 4.65, '#d6b25e');
+          L.hop(-5.0, 0, 7.8, 5.0, 4.2, 9.8, '#f1dc9e');
+          L.hop(-5.2, 4.15, 7.6, 5.2, 4.6, 10.0, '#b91c1c');
+        }
+      };
+      NOI_.cong_truong = ['cong truong', 'cổng trường', 'san truong', 'sân trường', 'truong hoc', 'trường học', 'lop hoc', 'lớp học', 'hanh lang truong'];
+
+      KHO.hem_toi = {
+        ten: 'Hẻm Sau Trường / Kho Bãi Đêm', kenh: 'hanhdong', buoi: ['dem'], ngoaiTroi: 1, toi: 1,
+        den: [0.0, 3.5, 1.8], sang: 1.75, troi: 1, loc: 'dem', nui: 0,
+        cam: { y: 1.36 }, hat: ['bui'],
+        quang: [[-1.6, 2.4, 4.4, 1.8, '251,191,36', 0.48], [1.8, 1.8, 5.6, 1.5, '239,68,68', 0.32]],
+        dung(L) {
+          L.hop(-6, -0.1, -2, 6, 0, 12, '#1b1e26');
+          L.hop(-3.6, 0, -1, -2.4, 4.4, 10, '#2a2e38');
+          L.hop(2.4, 0, -1, 3.6, 4.4, 10, '#262a33');
+          L.hop(-2.4, 0, 8.8, 2.4, 3.8, 9.4, '#1f232c');
+          // Thùng container & thùng hàng kho bãi + đèn đường vàng
+          L.hop(-2.3, 0, 4.8, -1.1, 1.4, 6.6, '#7f1d1d');
+          L.hop(1.2, 0, 5.2, 2.3, 1.1, 6.5, '#78350f');
+          L.hop(-2.35, 3.1, 4.2, -1.6, 3.22, 4.45, '#fde047', 6);
+        }
+      };
+      NOI_.hem_toi = ['hem sau truong', 'hẻm sau trường', 'hem toi', 'hẻm tối', 'kho bai', 'kho bãi', 'nha kho', 'nhà kho', 'quan game', 'quán game', 'ngo hem'];
+
+      KHO.san_bong = {
+        ten: 'Sân Bóng Đá Đêm', kenh: 'hanhdong', buoi: ['dem', 'chieu'], ngoaiTroi: 1, toi: 1,
+        den: [0.0, 4.4, 1.6], sang: 2.15, troi: 1, loc: 'dem', nui: 0,
+        cam: { y: 1.42 }, hat: ['bui'],
+        quang: [[-2.6, 3.6, 6.5, 2.4, '224,242,254', 0.55], [2.6, 3.6, 6.5, 2.4, '224,242,254', 0.55]],
+        dung(L) {
+          L.hop(-8, -0.1, -2, 8, 0, 14, '#166534');
+          L.hop(-4.2, 0.01, 2.8, 4.2, 0.03, 2.94, '#f8fafc', 6);
+          L.hop(-1.8, 0, 7.6, -1.68, 2.1, 7.72, '#f8fafc');
+          L.hop(1.68, 0, 7.6, 1.8, 2.1, 7.72, '#f8fafc');
+          L.hop(-1.8, 2.0, 7.6, 1.8, 2.14, 7.72, '#f8fafc');
+          for (const x of [-3.6, 3.6]) {
+            L.hop(x - 0.1, 0, 6.8, x + 0.1, 4.6, 7.0, '#475569');
+            L.hop(x - 0.55, 4.3, 6.6, x + 0.55, 4.7, 7.0, '#e0f2fe', 6);
+          }
+        }
+      };
+      NOI_.san_bong = ['san bong', 'sân bóng', 'san van dong', 'sân vận động', 'khan dai', 'khán đài', 'chung ket', 'chung kết', 'ban ket'];
+
+      KHO.huyet_nguc = {
+        ten: 'Ma Giới / Huyết Ngục', kenh: 'hanhdong', buoi: ['dem'], ngoaiTroi: 1, toi: 1,
+        den: [0.0, 3.4, 1.8], sang: 1.85, troi: 1, loc: 'dem', nui: 1,
+        cam: { y: 1.40 }, hat: ['bui'],
+        quang: [[0.0, 2.6, 6.2, 3.2, '220,38,38', 0.60], [-2.0, 1.5, 4.5, 1.8, '147,51,234', 0.40]],
+        dung(L) {
+          L.hop(-8, -0.2, -2, 8, 0, 14, '#14080c');
+          L.hop(-0.4, 0.01, 1.2, 0.4, 0.03, 11.0, '#ef4444', 6);
+          for (const [x, z, h] of [[-2.8, 4.8, 4.2], [2.9, 5.2, 3.8], [-1.9, 7.6, 5.0], [2.1, 8.0, 4.8]]) {
+            L.hop(x - 0.55, 0, z - 0.55, x + 0.55, h, z + 0.55, '#2b0f17');
+            L.hop(x - 0.14, 0.5, z - 0.58, x + 0.14, h - 0.4, z - 0.55, '#dc2626', 6);
+          }
+        }
+      };
+      NOI_.huyet_nguc = ['huyet nguc', 'huyết ngục', 'ma gioi', 'ma giới', 'dia nguc', 'địa ngục', 'dung nham', 'ma vuc', 'ma vực', 'huyet hai'];
+
+      KHO.bi_canh = {
+        ten: 'Bí Cảnh Cổ Mộ / Di Tích', kenh: 'hanhdong', buoi: ['dem'], ngoaiTroi: 1, toi: 1,
+        den: [0.0, 3.5, 1.8], sang: 1.8, troi: 1, loc: 'dem', nui: 1,
+        cam: { y: 1.38 }, hat: ['bui'],
+        quang: [[0.0, 2.2, 5.2, 2.4, '45,212,191', 0.50], [-2.2, 2.0, 4.6, 1.4, '56,189,248', 0.40]],
+        dung(L) {
+          L.hop(-8, -0.1, -2, 8, 0, 14, '#131d21');
+          for (const x of [-2.2, 2.2]) {
+            L.hop(x - 0.35, 0, 4.6, x + 0.35, 3.6, 5.3, '#26383e');
+            L.hop(x - 0.1, 1.6, 4.55, x + 0.1, 2.8, 4.6, '#2dd4bf', 6);
+          }
+          L.hop(-2.6, 3.5, 4.5, 2.6, 4.0, 5.4, '#1f2e34');
+        }
+      };
+      NOI_.bi_canh = ['bi canh', 'bí cảnh', 'co mo', 'cổ mộ', 'di tich', 'di tích', 'den tho', 'đền thờ', 'nghia trang', 'nghĩa trang', 'rung ma'];
+
+      KHO.phong_hop_vip = {
+        ten: 'Penthouse / Phòng Chủ Tịch VIP', kenh: 'hanhdong', buoi: ['dem'], toi: 1,
+        den: [0.0, 3.6, 2.0], sang: 2.1, troi: 0, loc: 'dem', nui: 0,
+        cam: { y: 1.40 }, hat: [],
+        quang: [[0.0, 2.8, 4.8, 2.2, '251,191,36', 0.42], [2.2, 2.0, 5.5, 1.6, '56,189,248', 0.35]],
+        dung(L) {
+          if (typeof phongHop === 'function') phongHop(L, { x: 3.8, z: 6.4, h: 3.8, t: '#181c26', s: '#11141c', sm: 0 });
+          else L.hop(-4, -0.1, -1, 4, 0, 8, '#11141c');
+          L.hop(-1.8, 0, 4.2, 1.8, 0.85, 5.1, '#1e293b');
+          L.hop(-1.85, 0.83, 4.18, 1.85, 0.90, 5.12, '#eab308', 6);
+          L.hop(-2.8, 0.8, 6.2, 2.8, 3.4, 6.35, '#0f172a');
+          for (let i = -2; i <= 2; i++) {
+            L.hop(i * 1.0 - 0.18, 1.1, 6.18, i * 1.0 + 0.18, 2.6 + (i % 2) * 0.4, 6.22, '#38bdf8', 6);
+          }
+        }
+      };
+      NOI_.phong_hop_vip = ['phong chu tich', 'phòng chủ tịch', 'penthouse', 'tap doan', 'tập đoàn', 'van phong', 'văn phòng', 'biet thu', 'biệt thự', 'le duong', 'lễ đường', 'phong hop'];
+
+      KHO.benh_vien_ma = {
+        ten: 'Hành Lang Linh Dị / Bệnh Viện Hoang', kenh: 'hanhdong', buoi: ['dem'], toi: 1,
+        den: [0.0, 3.2, 2.0], sang: 1.65, troi: 0, loc: 'dem', nui: 0,
+        cam: { y: 1.38 }, hat: ['bui'],
+        quang: [[0.0, 2.8, 4.5, 2.0, '52,211,153', 0.45], [0.0, 2.6, 7.2, 1.8, '16,185,129', 0.35]],
+        dung(L) {
+          if (typeof phongHop === 'function') phongHop(L, { x: 2.4, z: 8.5, h: 3.4, t: '#16211e', s: '#0f1715', sm: 0 });
+          else L.hop(-3, -0.1, -1, 3, 0, 9, '#0f1715');
+          for (const z of [3.2, 5.6, 7.6]) {
+            L.hop(-0.7, 3.15, z, 0.7, 3.25, z + 0.16, '#6ee7b7', 6);
+          }
+        }
+      };
+      NOI_.benh_vien_ma = ['benh vien', 'bệnh viện', 'hanh lang toi', 'hành lang tối', 'linh di', 'linh dị', 'nha hoang', 'nhà hoang', 'phong giam thi', 'phòng giám thị'];
     }
   } catch (e) {
     console.warn('[vsub_pro_vfx] KHO register warn:', e);
