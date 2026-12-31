@@ -837,6 +837,34 @@
         }
       };
       NOI_.benh_vien_ma = ['benh vien', 'bệnh viện', 'hanh lang toi', 'hành lang tối', 'linh di', 'linh dị', 'nha hoang', 'nhà hoang', 'phong giam thi', 'phòng giám thị'];
+
+      // === XÓA SẠCH CHỮ TRUNG ĐÀI LOAN KHỎI CÁC MAP GỐC (lop_hoc, pho_dem, ga_tau) ===
+      if (KHO.lop_hoc && typeof o_ === 'function' && typeof cu === 'function') {
+        KHO.lop_hoc.anh = function (g) {
+          o_(g, 0, 0, 1500, 560, '#1f4d3d');
+          o_(g, 24, 24, 1452, 512, '#245946');
+          cu(g, 'LỚP 11A1 — ĐOÀN KẾT & BẢN LĨNH', 750, 175, 76, '#f6f3e4', 'T', 800);
+          cu(g, 'Không im lặng trước cái xấu', 750, 310, 54, '#fde68a', 'T', 700);
+          cu(g, 'HỌC TẬP · RÈN LUYỆN · BẢO VỆ BẠN BÈ', 750, 445, 42, '#bbf7d0', 'T', 700);
+        };
+      }
+      if (KHO.pho_dem && typeof o_ === 'function' && typeof cu === 'function') {
+        KHO.pho_dem.anh = function (g) {
+          [['TRÀ CHANH', '#ff5a8a'], ['PHỞ ĐÊM', '#ffb13d'], ['CÀ PHÊ 24H', '#5ff0ff'], ['TIỆM GAME', '#7dff9a'], ['BÚN CHẢ', '#ff5a4a'], ['KARAOKE', '#c98aff'], ['NHÀ SÁCH', '#ffd35a'], ['QUÁN NƯỚC', '#5fb8ff']].forEach(([s, c], i) => {
+            const x = (i % 4) * 375, y = Math.floor(i / 4) * 280;
+            o_(g, x + 12, y + 12, 351, 256, '#121828');
+            cu(g, s, x + 187, y + 150, 54, c, 'T', 900);
+          });
+        };
+      }
+      if (KHO.ga_tau && typeof o_ === 'function' && typeof cu === 'function') {
+        KHO.ga_tau.anh = function (g) {
+          o_(g, 0, 0, 1500, 300, '#1c2a48');
+          o_(g, 0, 250, 1500, 50, '#d8362c');
+          cu(g, 'NHÀ GA TRUNG TÂM', 750, 130, 110, '#fff', 'T', 900);
+          cu(g, 'CENTRAL STATION · TUYẾN SỐ 1', 750, 215, 46, '#cfe0ff', 'T', 700);
+        };
+      }
     }
   } catch (e) {
     console.warn('[vsub_pro_vfx] KHO register warn:', e);
